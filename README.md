@@ -119,19 +119,50 @@ npm run dev
 
 ## 🌐 Deployment
 
-### Frontend → Vercel
-1. Push to GitHub
-2. Import project in Vercel
-3. Set root directory to `frontend`
-4. Add `VITE_API_URL` environment variable
-5. Deploy
+This project uses a monorepo structure. Both the frontend and backend live in the same repository but are deployed as separate services.
 
-### Backend → Render
-1. Create a new Web Service on Render
-2. Set root directory to `backend`
-3. Build command: `npm install`
-4. Start command: `npm start`
-5. Add all env variables from `.env.example`
+### Step 1: Push your code to GitHub
+```bash
+git commit -m "Ready for deployment"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/deknek.git
+git push -u origin main
+```
+
+### Step 2: Deploy Backend to Render
+1. Go to [Render Dashboard](https://dashboard.render.com/) and click **New > Web Service**.
+2. Connect your GitHub account and select your `deknek` repository.
+3. Configure the Web Service settings:
+   - **Name:** `deknek-backend`
+   - **Root Directory:** `backend` *(⚠️ Extremely Important!)*
+   - **Environment:** `Node`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+4. Add all environment variables from your `backend/.env` file.
+   - Set `NODE_ENV` to `production`.
+   - Leave `CLIENT_URL` blank for a moment (we will update this after deploying the frontend).
+5. Click **Create Web Service**. Wait for the build to finish and copy your Render URL.
+
+### Step 3: Deploy Frontend to Vercel
+1. Go to [Vercel Dashboard](https://vercel.com/dashboard) and click **Add New > Project**.
+2. Import your `deknek` GitHub repository.
+3. Configure the Project settings:
+   - **Project Name:** `deknek-frontend`
+   - **Framework Preset:** Vite
+   - **Root Directory:** Edit this and select the `frontend` folder! *(⚠️ Extremely Important!)*
+   - **Build Command:** `npm run build`
+   - **Output Directory:** `dist`
+4. Expand **Environment Variables** and add:
+   - `VITE_API_URL` = `https://deknek-backend.onrender.com/api` *(Make sure to use your actual Render URL and append `/api` to the end!)*
+5. Click **Deploy**. Vercel will build your React application.
+6. Once deployed, copy your new Vercel URL (e.g., `https://deknek-frontend.vercel.app`).
+
+### Step 4: Final Configuration (CORS & Cookies)
+Render needs to know about Vercel to allow CORS and securely pass cookies across domains.
+1. Go back to your **Render** Dashboard for the `deknek-backend` service.
+2. Go to the **Environment** tab.
+3. Add or update the `CLIENT_URL` variable to equal your Vercel URL (e.g., `https://deknek-frontend.vercel.app` — no trailing slash).
+4. Save changes. Render will automatically redeploy the backend with the new configuration.
 
 ### Database → MongoDB Atlas
 1. Create a free cluster

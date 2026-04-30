@@ -17,14 +17,14 @@ const signup = async (req, res, next) => {
       name,
     });
 
-    // Send verification email (don't block response on failure)
-    EmailService.sendVerificationEmail(user.email, verificationToken).catch((err) => {
-      logger.error(`Failed to send verification email: ${err.message}`);
-    });
+    // Send verification email - BYPASSED
+    // EmailService.sendVerificationEmail(user.email, verificationToken).catch((err) => {
+    //   logger.error(`Failed to send verification email: ${err.message}`);
+    // });
 
     res.status(201).json({
       status: 'success',
-      message: 'Account created successfully. Please check your email to verify your account.',
+      message: 'Account created successfully. You can now log in.',
     });
   } catch (error) {
     next(error);

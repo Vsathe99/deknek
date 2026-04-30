@@ -35,8 +35,8 @@ export default function Signup() {
     setLoading(true);
     try {
       await signup(form.email, form.password, form.name);
-      toast.success('Account created! Please enter your OTP.');
-      navigate('/verify-email', { state: { email: form.email } });
+      toast.success('Account created successfully! Please log in.');
+      navigate('/login');
     } catch (err) {
       const msg = err.response?.data?.message || 'Signup failed.';
       toast.error(msg);

@@ -148,12 +148,12 @@ class AuthService {
       throw ApiError.unauthorized('Invalid email or password.');
     }
 
-    // Check verification
-    if (!user.isVerified) {
-      throw ApiError.forbidden(
-        'Please verify your email before logging in. Check your inbox for the verification link.'
-      );
-    }
+    // Check verification - BYPASSED
+    // if (!user.isVerified) {
+    //   throw ApiError.forbidden(
+    //     'Please verify your email before logging in. Check your inbox for the verification link.'
+    //   );
+    // }
 
     // Update last login
     user.lastLogin = new Date();
