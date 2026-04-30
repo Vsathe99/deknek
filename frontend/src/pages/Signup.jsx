@@ -51,6 +51,14 @@ export default function Signup() {
     setErrors({ ...errors, [e.target.name]: '' });
   };
 
+  const handleBlur = (e) => {
+    if (e.target.name === 'email' && e.target.value) {
+      if (!isValidEmail(e.target.value)) {
+        setErrors((prev) => ({ ...prev, email: 'Please enter a valid email address' }));
+      }
+    }
+  };
+
   return (
     <div className="auth-page">
       <h1 className="auth-page__title">Create account</h1>
@@ -62,7 +70,7 @@ export default function Signup() {
           autoComplete="name" icon="👤" />
 
         <Input label="Email" id="signup-email" name="email" type="email"
-          value={form.email} onChange={handleChange} placeholder="you@example.com"
+          value={form.email} onChange={handleChange} onBlur={handleBlur} placeholder="you@example.com"
           error={errors.email} required autoComplete="email" icon="✉️" />
 
         <PasswordInput label="Password" id="signup-password" name="password"
